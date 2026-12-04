@@ -1,0 +1,6 @@
+,ridge MAE,n features
+"threshold 5 cm, cap 60 days",5.379840924766536,77.0
+"threshold 10 cm, cap 60 days",5.380435815713375,77.0
+"threshold 20 cm, cap 60 days",5.3802326215570195,77.0
+"threshold 10 cm, cap 30 days",5.3801633362546575,77.0
+"threshold 10 cm, cap 120 days",5.381284042637176,77.0

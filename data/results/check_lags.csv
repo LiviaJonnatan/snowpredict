@@ -1,0 +1,5 @@
+,ridge MAE,n features
+current day only,5.527386189061321,45.0
+"short: lags {1,3}, windows {3,7}",5.40187088997764,61.0
+"long: lags {7,14}, windows {14,30}",5.375264824884488,61.0
+"all candidates: lags {1,3,7,14}, windows {3,7,14,30}",5.380435815713373,77.0

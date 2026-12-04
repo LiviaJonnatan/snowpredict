@@ -1,0 +1,5 @@
+,target,model,MAE,skill
+0,index,ridge (delta from climatology),5.459191882710886,0.09645227522258458
+1,index,ridge (direct),5.4867869231072675,0.09158874338922866
+2,snow depth,ridge (delta from climatology),12.009321164045918,0.43487652563759194
+3,snow depth,ridge (direct),9.187489447094588,0.5647468442950375
