@@ -1,24 +1,64 @@
 # SnowPredict: Can machine learning predict the best time for a ski vacation?
 
-|Milestone | Details | Due Date |
-|--------|--------|--------|
-| MS 1 | Project preferences (5 topics) as a group of 3-5 students | Oct 16, 2026 |
-| MS 2 | Data wrangling and project redefinition | Nov 13, 2026 |
-| MS 3 | EDA, Initial Modeling, and Pipeline Development | Nov 30, 2026 |
-| MS 4 | Final Modeling and Deliverables | Dec 10, 2026 |
+**CS 1090a / AC 209a · Milestone 4 · Project group #8**
+Livia Jonnatan (AC 209a) · Jiwon Kim (CS 1090a) · Jihoon Park (AC 209a)
 
-For each milestone, groups will present their progress in a 10-minute presentation (with slides) to their assigned project TF.
+For any date in the ski season (1 December to 30 April), how well can a model trained on earlier winters predict a 0–100 ski-condition index 7 days ahead at seven Canadian resorts? Which inputs drive the prediction, and does it beat the historical day-of-season average?
 
-> *Further each milestone details below.*
+*Full project repository (MS2 and MS3 notebooks): https://github.com/LiviaJonnatan/snowpredict*
 
-## Proposal
+## What is in this zip
 
-Data source: https://open-meteo.com/
+```
+cs1090a_ms4_main_group08.ipynb   the main notebook: loads the data, runs the whole pipeline, produces every reported result
+requirements.txt                 exact package versions (same as uv.lock in the repository)
+README.md                        this file
+data/
+  README.md                      what each cached result file is, and where to get the input table
+  results/                       cached model results written by the notebook, so the grader does not have to refit
+  weather_daily_wide.csv         the input table
+```
 
-Problem Question:
-- For any date in the ski season (Dec 1 - Apr 30), how well can the model trained on earlier winter sessions (historical data from 2006) predict ski-condition index 7 days ahead in Canadian ski resorts? Which variables are the main driver (snow depth, fresh snowfall, rain, etc.)? Is our model better than just using the historical day-of-season average?
+The notebook is self-contained: it does not import from the repository's `src/` folder or from the MS2/MS3 notebooks. The cells it reuses from Milestone 3 are copied into Section 1.
 
-> *Full revised proposal is in the Google Drive.*
+## How to run
+
+1. **Environment.** Python 3.13.
+   `pip install -r requirements.txt` (or, in the repository, `uv sync`).
+   The first code cell, `%pip install --quiet -r requirements.txt`, is commented out. Uncomment it to install from inside Jupyter.
+2. **Data.** The notebook reads one file, `data/weather_daily_wide.csv`, which is included. Everything else is derived inside the notebook.
+3. **Run.** Open the notebook and use *Restart kernel and run all*. Paths are relative to the folder that holds the notebook, so keep the folder layout above.
+
+**Run time.** With the `data/results/` caches present (as shipped): about 3 minutes on two cores. From an empty `data/results/` folder: about 4 hours, most of it the ensemble grids (Section 3) and the PyMC sampler (Section 4). The caches are optional: every cached result is recomputed by the code in the notebook when its file is missing, so delete any file in `data/results/` to recompute that part from scratch. The notebook needs no network access.
+
+## What the notebook does, by section
+
+| Section | Content |
+| --- | --- |
+| 1 | Setup: the Milestone 3 pipeline (index, feature table, reference forecasts, expanding-window folds), copied unchanged |
+| 2 | The benchmark: the seven Milestone 3 baselines on the same validation folds |
+| 3 | Tree ensembles: bagging, random forest, AdaBoost, histogram gradient boosting, XGBoost. Trials on the training winters, then cross-validation |
+| 4 | Bayesian hierarchical model with resort-varying slopes (PyMC) |
+| 5 | **AC 209a method:** generalized additive model (pyGAM), its tuning, and its fitted curves |
+| 6 | Blends and stacking |
+| 7 | Model selection on the eight validation winters |
+| 8 | The sealed test: seasons 2024–2026, scored once |
+| 9 | What drives the prediction: grouped permutation importance |
+| 10 | Prediction intervals: split conformal prediction |
+| 11 | Sensitivity to the index definition |
+| 12 | The answer, limitations and next steps |
+
+## Conventions
+
+Seasons are named by the year they end (season 2016 = December 2015 to April 2016). Training seasons 2006–2020, validation 2021–2023, development 2006–2023, test 2024–2026. The test seasons are never touched before the single scoring in Section 8. Random seed 2026 throughout. Error metric: mean absolute error and "skill" is 1 − MAE(model) / MAE(historical average).
+
+## Data source and citations
+
+Weather: Open-Meteo Historical Weather API (ERA5-Land reanalysis), https://open-meteo.com/, free, no key. All other sources, including the use of generative AI for debugging and wording, are listed in the References section at the end of the MS4 notebook and in the final report.
+
+## About the full repository
+
+Everything below describes the complete project repository at https://github.com/LiviaJonnatan/snowpredict (Milestones 2–4). This zip contains only the Milestone 4 notebook and its data, so the MS2/MS3 notebooks and the raw-data pipeline mentioned here are not included.
 
 ## Repository Structure
 ```
@@ -41,7 +81,7 @@ snowpredict/
 └── uv.lock
 ```
 
-## How to run
+## How to run the full pipeline
 
 The notebooks run in order, each from the output of the previous one. Every notebook runs top to bottom without manual steps.
 
@@ -54,23 +94,3 @@ The notebooks run in order, each from the output of the previous one. Every note
 **Environment.** Python 3.13. Install with `uv sync` or `pip install -r requirements.txt`.
 
 **Conventions shared by MS3 and MS4.** Seasons are named by the year they end (season 2016 = December 2015 to April 2016). Training seasons 2006–2020, validation 2021–2023, development 2006–2023, test 2024–2026. The test seasons are never touched before the single final scoring in MS4. Random seed 2026 throughout.
-
-## Milestone Details
-### Milestone 2: Data Wrangling and Project Redefinition
-In this milestone your group gets the data, loads it, cleans it and learns what it contains, and then uses what it learned to state the project question precisely. By the end, your group should have a usable table in a Jupyter notebook and a project question that the data can answer. Exploratory data analysis and a baseline model come in Milestone 3, so the focus here is the data itself.
-
-**Deliverables:**
-- A 10 minute presentation to your project TF, followed by about 10 minutes of questions and discussion. Plan for 25 minutes in total.
-- The slides from your presentation, as a PDF.
-- The Jupyter notebook (.ipynb) that you used to get, load and clean the data.
-- A revised proposal of one to two pages, as a PDF.
-
-### Milestone 3: EDA, Initial Modeling, and Pipeline Development 
-Following the verification and cleaning of the data, groups will engage in a well-motivated Exploratory Data Analysis (EDA). The objective is to interpret the EDA findings and use them to refine and solidify the project goals. This stage will also involve creating a clear navigation plan for the project's next steps. Groups will also establish an initial, straightforward model, referred to as the baseline model. This model serves as a benchmark for measuring progress in subsequent iterations. Additionally, students will propose a comprehensive pipeline for model training and testing. The pipeline encompasses data preprocessing, model implementation, and the evaluation of model outputs using a well-considered set of metrics. This preparation lays the foundation for more advanced model iterations.
-
-**Deliverables:** the slides as a PDF and `MS3.ipynb`.
-
-### Milestone 4: Final Modeling and Deliverables
-In this concluding milestone, project groups will wrap up the modeling tasks. They will interpret their findings in context and highlight the limitations of their approach. To present their work comprehensively, students will (1) write-up their modeling results and process in a 2000-2500 word final report, (2) create a concise 6-minute video presentation to showcase their final deliverables, and (3) submit their well-organized and commented code in a python notebook.
-
-**Deliverables:** the final report (PDF), the 6-minute video, and `MS4.ipynb`. The AC 209a requirement (a method not covered in class) is the generalized additive model in MS4 Section 5. Conformal prediction intervals (Section 10) are a second method from outside the course.
