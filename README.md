@@ -14,7 +14,7 @@ cs1090a_ms4_main_group08.ipynb   the main notebook: loads the data, runs the who
 requirements.txt                 exact package versions (same as uv.lock in the repository)
 README.md                        this file
 data/
-  README.md                      what each cached result file is, and where to get the input table
+  README.md                      what each cached result file is, and what the input table is
   results/                       cached model results written by the notebook, so the grader does not have to refit
   weather_daily_wide.csv         the input table
 ```
@@ -89,7 +89,7 @@ The notebooks run in order, each from the output of the previous one. Every note
 2. **Milestone 3** (`MS3.ipynb`): about 15 minutes from scratch on two cores. Fits the seven baseline models on eight expanding-window validation winters (2016–2023) and writes its fold results to `data/results/`.
 3. **Milestone 4** (`MS4.ipynb`): about 4 hours from scratch on two cores (the ensemble grids and the PyMC sampler are most of it), or about 3 minutes if `data/results/` already holds the MS4 caches. Reuses the MS3 fold results as the benchmark, fits the advanced models, selects per target, and scores the sealed test seasons 2024–2026 once.
 
-**Caches.** Every heavy result is saved under `data/results/` the first time it is computed, so re-running a notebook does not refit. The folder is gitignored and optional: delete it (or any single file in it) to recompute from scratch. Nothing in the notebooks depends on a cache being present. The notebooks do not detect stale caches, so delete the matching file after changing the code that produced it.
+**Caches (included in this zip).** Every heavy result is saved under `data/results/` the first time it is computed, so re-running a notebook does not refit. The folder is gitignored and optional: delete it (or any single file in it) to recompute from scratch. Nothing in the notebooks depends on a cache being present. The notebooks do not detect stale caches, so delete the matching file after changing the code that produced it.
 
 **Environment.** Python 3.13. Install with `uv sync` or `pip install -r requirements.txt`.
 

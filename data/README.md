@@ -36,7 +36,7 @@ Caches are not checked against the code that produced them: if you change a sett
 
 To run the MS2 notebook without making any API call, follow these steps:
 1. Clone this repo
-2. Download the zip folder from Google Drive
+2. Download the zip folder from [Google Drive](https://drive.google.com/file/d/1Uiq8u6BNzvv_2aBrz4tDBLN_AQpXyeE3/view?usp=share_link)
 3. Unzip it into `data/raw`. Now you should have `data/raw/<resort_point_year>.json` files.
 4. Run the MS2 notebook without hitting the API. The first few output you should see:
 
@@ -51,7 +51,7 @@ And now, check if you have `data/raw_manifest.csv`.
 
 The files are huge and took multiple API calls to successfully get the data. So, ensure you downloaded the zip folder and put it in the right place.
 
-# Parsing
+## Parsing
 
 The parse produce three tables, each derived from the previous one. You should see three files from running **section 1.3** in the MS2 notebook.
 
